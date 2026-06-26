@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo de Artes para o ENEM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --success: #10b981;
+      --success-hover: #059669;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --info: #0d9488;
+      --background: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: var(--background);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px 16px;
+      color: var(--text);
+    }
+
+    /* Tela de Login */
+    #login-screen {
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    #login-screen .hero-icon {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      margin-bottom: 20px;
+    }
+
+    #login-screen h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    #login-screen p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    #login-error {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* App Principal */
+    #app {
+      display: none;
+      padding: 24px;
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 28px;
+      margin: 0 Gods auto 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
+      margin: 0 auto 14px;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #e0e7ff;
+      margin-top: 6px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .hero-author {
+      font-size: 11px;
+      color: #c7d2fe;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sbox {
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .sbox.purple { background: #f5f3ff; border-color: #ddd6fe; }
+    .sbox.teal   { background: #ecfeff; border-color: #a5f3fc; }
+    .sbox.green  { background: #f0fdf4; border-color: #bbf7d0; }
+    .sbox.amber  { background: #fffbeb; border-color: #fde68a; }
+
+    .sbox p:first-child {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .sbox.purple p:first-child { color: #6d28d9; }
+    .sbox.teal p:first-child   { color: #0891b2; }
+    .sbox.green p:first-child  { color: #16a34a; }
+    .sbox.amber p:first-child  { color: #d97706; }
+
+    .sbox p:last-child {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .sbox.purple p:last-child { color: #4c1d95; }
+    .sbox.teal p:last-child   { color: #155e75; }
+    .sbox.green p:last-child  { color: #14532d; }
+    .sbox.amber p:last-child  { color: #78350f; }
+
+    .clue-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .clue-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .clue-q {
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      min-height: 24px;
+    }
+
+    .clue-answer {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e0e7ff;
+      border-radius: 99px;
+      padding: 6px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .clue-answer.hidden { visibility: hidden; opacity: 0; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-auto {
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+    .btn-auto:hover { background: var(--success-hover); transform: translateY(-1px); }
+    .btn-auto.running { background: #b91c1c; box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25); }
+    .btn-auto.running:hover { background: #991b1b; }
+
+    .btn-reset {
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    }
+    .btn-reset:hover { background: var(--danger-hover); transform: translateY(-1px); }
+
+    .btn-show-words {
+      width: 100%;
+      background: #f5f3ff;
+      border: 1px solid #c7d2fe;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-show-words:hover { background: #ede9fe; border-color: #a5b4fc; transform: translateY(-1px); }
+
+    .btn-download-list {
+      width: 100%;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-weight: 700;
+      margin-bottom: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.1);
+    }
+    .btn-download-list:hover { background: #fde68a; border-color: #f59e0b; transform: translateY(-1px); }
+
+    .btn-print-pdf {
+      width: 100%;
+      background: #ccfbf1;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.1);
+    }
+    .btn-print-pdf:hover { background: #99f6e4; border-color: #2dd4bf; transform: translateY(-1px); }
+
+    .drawn-section { margin-bottom: 20px; }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      min-height: 28px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .chip.latest {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .winners-section { margin-bottom: 16px; }
+
+    .winner-row {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      animation: pop 0.4s ease;
+    }
+
+    .winner-row i { color: #16a34a; font-size: 20px; }
+    .winner-row span { font-size: 13px; color: #14532d; font-weight: 600; text-align: center; }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      justify-content: center;
+    }
+
+    .pill {
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .pill:hover { background: #e2e8f0; }
+    .pill.on[data-f="all"] { background: var(--primary); color: #ffffff; }
+    .pill.on[data-f="close"] { background: #d97706; color: #ffffff; }
+    .pill.on[data-f="winners"] { background: #16a34a; color: #ffffff; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .bcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .bcard:hover { border-color: #cbd5e1; transform: translateY(-2px); }
+    .bcard.won { background: #f0fdf4; border: 2px solid #22c55e; }
+    .bcard.hot { border: 2px solid #f59e0b; background: #fffbeb; }
+
+    .bc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .bc-id { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+    .bc-pct { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .bc-pct.hi { color: #16a34a; font-weight: 700; }
+
+    .pbar {
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .pfill { height: 100%; background: #818cf8; transition: width 0.3s; }
+    .pfill.done { background: #22c55e; }
+    .pfill.hot { background: #f59e0b; }
+
+    .words { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+    .wd {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #f8fafc;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+    .wd.hit { background: #e0e7ff; color: #4f46e5; border-color: #c7d2fe; font-weight: 600; }
+
+    .modal-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.3);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 24px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    .modal.large { max-width: 460px; }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .modal-head span { font-size: 20px; font-weight: 800; color: var(--text); }
+    .mbtn-close {
+      background: #f1f5f9; border: none; font-size: 20px; cursor: pointer;
+      color: var(--text-muted); width: 32px; height: 32px; border-radius: 99px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .modal-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; font-weight: 500; }
+    .modal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    
+    .mcell {
+      padding: 10px 4px; border-radius: 10px; background: #f8fafc; text-align: center;
+      font-size: 11px; color: #475569; font-weight: 600; border: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center; min-height: 40px;
+    }
+    .mcell.hit { background: #e0e7ff; color: #4f46e5; border-color: #c7d2fe; }
+
+    .words-list-container {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      max-height: 380px; overflow-y: auto; padding-right: 4px; text-align: left;
+    }
+    .word-item {
+      padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 8px; font-size: 12px; font-weight: 500; color: #475569;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .word-item.checked { background: #e0e7ff; border-color: #c7d2fe; color: #4f46e5; font-weight: 600; }
+    .word-item i { font-size: 14px; color: #4f46e5; display: none; }
+    .word-item.checked i { display: inline-block; }
+
+    #print-area {
+      display: none !important;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      body * { display: none !important; }
+      
+      #print-area { 
+        display: block !important; 
+        position: absolute; 
+        left: 0; 
+        top: 0; 
+        width: 210mm; 
+        height: 297mm;
+        background: white; 
+        color: black; 
+      }
+      #print-area * { display: flex !important; }
+      
+      #print-area .print-page { 
+        display: grid !important; 
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-rows: repeat(2, 1fr) !important;
+        gap: 6mm !important;
+        width: 210mm; 
+        height: 297mm; 
+        max-height: 297mm; 
+        page-break-after: always !important; 
+        page-break-inside: avoid !important;
+        padding: 10mm 10mm; 
+        box-sizing: border-box !important; 
+      }
+      
+      #print-area .printable-card { 
+        display: flex !important; 
+        flex-direction: column !important;
+        width: 100%; 
+        height: 100%;
+        max-height: 134mm;
+        border: 2px solid #0f172a; 
+        border-radius: 12px; 
+        padding: 10px; 
+        background: #ffffff; 
+        box-sizing: border-box !important; 
+      }
+      
+      #print-area .p-card-header { 
+        display: flex !important; 
+        justify-content: space-between; 
+        align-items: center; 
+        border-bottom: 1.5px dashed #94a3b8; 
+        padding-bottom: 4px; 
+        margin-bottom: 8px; 
+        flex-direction: row; 
+      }
+      
+      #print-area .p-card-title { display: block !important; font-size: 13px; font-weight: 800; color: #1e293b; font-family: sans-serif; }
+      #print-area .p-card-subtitle { display: block !important; font-size: 10px; color: #64748b; font-weight: bold; text-transform: uppercase; }
+      #print-area .p-card-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; flex-grow: 1; }
+      
+      #print-area .p-card-cell { 
+        display: flex !important; 
+        border: 1px solid #cbd5e1; 
+        border-radius: 6px; 
+        padding: 2px; 
+        align-items: center; 
+        justify-content: center; 
+        text-align: center; 
+        font-size: 10px; 
+        font-weight: 700; 
+        color: #0f172a; 
+        background: #f8fafc; 
+        font-family: sans-serif; 
+        line-height: 1.1; 
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Tela de Login -->
+<div id="login-screen">
+  <div class="hero-icon"><i class="ti ti-lock" aria-hidden="true"></i></div>
+  <h2>Acesso Restrito</h2>
+  <p>Insira suas credenciais para gerenciar o Bingo de Artes</p>
+  
+  <div class="input-group">
+    <label for="username">Usuário</label>
+    <input type="text" id="username" placeholder="Digite o usuário">
+  </div>
+  
+  <div class="input-group">
+    <label for="password">Senha</label>
+    <input type="password" id="password" placeholder="Digite a senha">
+  </div>
+  
+  <div id="login-error">Usuário ou senha incorretos!</div>
+  
+  <button class="btn-primary" id="btn-login" style="margin-bottom:0">Acessar Painel</button>
+</div>
+
+<!-- Painel Principal do Aplicativo -->
+<div id="app">
+  <div class="hero">
+    <div class="hero-icon"><i class="ti ti-palette" aria-hidden="true"></i></div>
+    <div class="hero-title">Bingo de Artes para o ENEM</div>
+    <div class="hero-sub">90 termos · 40 cartelas · 15 por cartela</div>
+    <div class="hero-author">© Portal Resposta. Todos os direitos reservados.<br>Proibida a comercialização não autorizada.</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="sbox purple"><p>sorteadas</p><p id="s-drawn">0/90</p></div>
+    <div class="sbox teal"><p>restantes</p><p id="s-left">90</p></div>
+    <div class="sbox green"><p>vencedoras</p><p id="s-win">0</p></div>
+    <div class="sbox amber"><p>quase lá</p><p id="s-close">0</p></div>
+  </div>
+
+  <div class="clue-card">
+    <div class="clue-eyebrow"><i class="ti ti-bulb" aria-hidden="true"></i> dica atual</div>
+    <div class="clue-q" id="clue-q">Aguardando o primeiro sorteio...</div>
+    <div class="clue-answer hidden" id="clue-ans"><i class="ti ti-check" aria-hidden="true"></i> <span id="ans-txt"></span></div>
+  </div>
+
+  <button class="btn-primary" id="btn-draw"><i class="ti ti-player-play" aria-hidden="true"></i> Sortear próxima dica</button>
+  
+  <div class="btn-row">
+    <button class="btn-auto" id="btn-auto"><i class="ti ti-clock" aria-hidden="true"></i> Automático (8s)</button>
+    <button class="btn-reset" id="btn-reset"><i class="ti ti-refresh" aria-hidden="true"></i> Novo jogo</button>
+  </div>
+
+  <button class="btn-show-words" id="btn-all-words"><i class="ti ti-list-check" aria-hidden="true"></i> Ver Lista de Palavras Sorteadas</button>
+  <button class="btn-download-list" id="btn-download-list"><i class="ti ti-download" aria-hidden="true"></i> Baixar Lista de Dicas e Respostas (TXT)</button>
+  <button class="btn-print-pdf" id="btn-print-pdf"><i class="ti ti-printer" aria-hidden="true"></i> Imprimir Todas as Cartelas (PDF)</button>
+
+  <div class="drawn-section">
+    <div class="sec-label">Últimas respostas sorteadas</div>
+    <div class="chips" id="chips"><span style="font-size:12px;color:#94a3b8">nenhuma ainda</span></div>
+  </div>
+
+  <div class="winners-section" id="win-section"></div>
+
+  <div class="sec-label" style="margin-bottom:8px">Gerenciador de Cartelas Impressas</div>
+  <div class="filter-pills">
+    <button class="pill on" data-f="all">Todas (40)</button>
+    <button class="pill" data-f="close">Quase lá</button>
+    <button class="pill" data-f="winners">Vencedoras</button>
+  </div>
+  <div class="cards-grid" id="cards-grid"></div>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="m-title"></span>
+      <button class="mbtn-close" id="m-close">×</button>
+    </div>
+    <div class="modal-sub" id="m-sub"></div>
+    <div class="modal-grid" id="m-grid"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-words-bg">
+  <div class="modal large">
+    <div class="modal-head">
+      <span>Painel Geral de Palavras</span>
+      <button class="mbtn-close" id="m-words-close">×</button>
+    </div>
+    <div class="modal-sub">Listagem completa das 90 palavras do Bingo de Artes. Os termos em azul já foram sorteados.</div>
+    <div class="words-list-container" id="words-list-container"></div>
+  </div>
+</div>
+
+<div id="print-area"></div>
+
+<script>
+const CL = [
+  ["Manifestação pré-histórica gravada ou pintada em rochas, fundamental para o estudo da iconografia primitiva.", "Arte rupestre"],
+  ["Estilo arquitetônico medieval caracterizado por arcos de ogiva, vitrais coloridos e busca pela verticalidade.", "Gótico"],
+  ["Estilo medieval com forte teor defensivo, caracterizado por paredes grossas, poucas janelas e arcos plenos.", "Românico"],
+  ["Período cultural de valorização da antiguidade clássica, perspectiva linear e humanismo nos séculos XV e XVI.", "Renascimento"],
+  ["Técnica renascentista de gradação de cor e sombra que elimina contornos nítidos, celebrizada por Leonardo da Vinci.", "Sfumato"],
+  ["Estilo pós-renascentista marcado pelo forte contraste de claro e escuro, dramaticidade e composições em diagonal.", "Barroco"],
+  ["Estilo artístico do século XVIII caracterizado por formas fluidas, tons pastéis, leveza e ornamentação excessiva.", "Rococó"],
+  ["Movimento que resgatou o rigor formal, o equilíbrio e os temas cívicos da antiguidade grego-romana no século XVIII.", "Neoclassicismo"],
+  ["Movimento focado na subjetividade, no drama humano, no heroísmo, na natureza sublime e na liberdade criativa.", "Romantismo"],
+  ["Estilo pictórico que buscava retratar a realidade cotidiana das classes trabalhadoras sem idealizações.", "Realismo"],
+  ["Pintura realista de Jean-François Millet que retrata camponesas coletando restos de trigo após a colheita.", "As Catadoras"],
+  ["Movimento que priorizava o estudo da luz solar sobre os objetos, a pintura ao ar livre e pinceladas visíveis.", "Impressionismo"],
+  ["Pintura de Claude Monet que deu origem ao nome do movimento impressionista.", "Impressão, nascer do sol"],
+  ["Corrente artística pós-impressionista de Georges Seurat baseada na justaposição de pequenos pontos de cor pura.", "Pontilhismo"],
+  ["Estilo focado na expressão das emoções humanas angustiantes através da deformação da realidade e cores irreais.", "Expressionismo"],
+  ["Pintura expressionista icônica de Edvard Munch que sintetiza o desespero e a angústia existencial.", "O Grito"],
+  ["Vanguarda que revolucionou o espaço pictórico ao decompor as formas em figuras geométricas e múltiplos pontos de vista.", "Cubismo"],
+  ["Fase cubista caracterizada pela fragmentação extrema das formas, tornando a imagem quase abstrata.", "Cubismo analítico"],
+  ["Fase cubista que introduziu o uso de colagens de jornais, tecidos e outros materiais na tela.", "Cubismo sintético"],
+  ["Pintura cubista monumental de Pablo Picasso que denuncia os horrores da Guerra Civil Espanhola.", "Guernica"],
+  ["Vanguarda europeia que celebrava o dinamismo, a velocidade, as máquinas e o progresso industrial.", "Futurismo"],
+  ["Movimento de negação radical da arte tradicional, baseado no absurdo, no deboche e no niilismo absoluto.", "Dadaísmo"],
+  ["Conceito dadaísta criado por Marcel Duchamp que transforma objetos industriais cotidianos em obras de arte.", "Ready-made"],
+  ["Vanguarda influenciada pelas teorias psicanalíticas de Freud, focada no universo dos sonhos e do inconsciente.", "Surrealismo"],
+  ["Pintura surrealista de Salvador Dalí famosa pelos relógios derretidos em uma paisagem desértica.", "A Persistência da Memória"],
+  ["Movimento que rompeu totalmente com a representação figurativa da realidade, focando apenas em linhas, formas e cores.", "Abstracionismo"],
+  ["Pintor expressionista abstrato norte-americano célebre pela técnica de gotejamento de tinta sobre a tela.", "Jackson Pollock"],
+  ["Estilo de design e arquitetura alemã que unificou arte, artesanato e indústria no início do século XX.", "Bauhaus"],
+  ["Estilo ornamental do final do século XIX caracterizado por linhas orgânicas sinuosas inspiradas na natureza.", "Art Nouveau"],
+  ["Movimento artístico dos anos 1960 que criticava a sociedade de consumo utilizando ícones da cultura de massa.", "Pop Art"],
+  ["Artista pop norte-americano famoso por suas serigrafias de latas de sopa Campbell e retratos de Marilyn Monroe.", "Andy Warhol"],
+  ["Forma de arte contemporânea em que o próprio corpo do artista é utilizado como suporte e meio de expressão.", "Performance"],
+  ["Ação artística efêmera em locais públicos que busca interagir diretamente com o espectador e o cotidiano.", "Happenning"],
+  ["Expressão artística contemporânea em que elementos são organizados em um espaço para criar uma experiência imersiva.", "Instalação"],
+  ["Estilo que utiliza materiais diretamente retirados da natureza, como terra e rochas, modificando a paisagem.", "Land art"],
+  ["Prática artística contemporânea baseada em interventions visuais no espaço urbano, como o grafite.", "Arte urbana"],
+  ["Gênero pictórico que tem como objetivo a representação de arranjos de objetos inanimados, como frutas e flores.", "Natureza-morta"],
+  ["Manifestação da arte pré-colombiana focada na cerâmica decorativa polícroma e tecelagem sofisticada.", "Arte inca"],
+  ["Festividade popular brasileira que mistura elementos religiosos, música, dança e figurinos teatrais nas ruas de Olinda.", "Maracatu"],
+  ["Estilo artístico trazido pelos jesuítas ao Brasil Colonial, adaptado com materiais locais como a pedra-sabão.", "Barroco mineiro"],
+  ["Escultor e arquiteto do barroco brasileiro, autor dos Doze Profetas no Santuário de Congonhas.", "Aleijadinho"],
+  ["Pintor do barroco fluminense conhecido por suas pinturas ilusionistas em tetos de igrejas.", "Mestre Athaíde"],
+  ["Instituição criada no século XIX que oficializou o ensino artístico de tradição neoclássica no Brasil.", "Academia Imperial de Belas Artes"],
+  ["Grupo de artistas franceses que chegou ao Brasil em 1816 para fundar o ensino acadêmico de arte.", "Missão Francesa"],
+  ["Pintor francês que registrou detalhadamente o cotidiano, os costumes e a escravidão no Brasil do século XIX.", "Jean-Baptiste Debret"],
+  ["Pintura acadêmica histórica de Victor Meirelles que retrata o ato inaugural da colonização portuguesa.", "A Primeira Missa no Brasil"],
+  ["Pintura monumental de Pedro Américo que idealiza o momento da proclamação da independência brasileira.", "Independência ou Morte"],
+  ["Pintor brasileiro do final do século XIX que retratou o caipira paulista em telas como O Violeiro.", "Almeida Júnior"],
+  ["Pintura de Anita Malfatti de 1915 que serviu de estopim para a crítica conservadora de Monteiro Lobato.", "A Boba"],
+  ["Pintor modernista que retratou os operários, os retirantes nordestinos e o folclore com forte apelo social.", "Cândido Portinari"],
+  ["Telas monumentais de Cândido Portinari doadas à sede da Organização das Nações Unidas em Nova York.", "Guerra e Paz"],
+  ["Pintura de Tarsila do Amaral de 1928 que inaugurou o conceito da Antropofagia na arte brasileira.", "Abaporu"],
+  ["Fase de Tarsila do Amaral focada nas paisagens do interior, cores caipiras e formas geométricas simplificadas.", "Pau-Brasil"],
+  ["Escultor modernista italiano radicado no Brasil, autor do Monumento às Bandeiras em São Paulo.", "Victor Brecheret"],
+  ["Movimento dos anos 1950 no Brasil que buscava o rigor geométrico, a objetividade e o fim do lirismo na pintura.", "Concretismo"],
+  ["Ruptura do concretismo carioca liderada por Hélio Oiticica e Lygia Clark, focada na subjetividade e interação.", "Neoconcretismo"],
+  ["Capas ou vestes concebidas por Hélio Oiticica para serem vestidas pelo público em danças e performances.", "Parangolés"],
+  ["Obras escultóricas articuladas de Lygia Clark que exigiam a manipulação direta do espectador.", "Bichos"],
+  ["Artista contemporâneo brasileiro famoso por suas esculturas labirínticas feitas com cordas e vidros em Inhotim.", "Cildo Meireles"],
+  ["Obra de Cildo Meireles baseada em carimbos com mensagens políticas inseridos em garrafas retornáveis.", "Inserções em Circuitos Ideológicos"],
+  ["Artista brasileiro que utiliza materiais inusitados como lixo reciclável de Gramacho para recriar obras clássicas.", "Vik Muniz"],
+  ["Gêmeos paulistanos mundialmente reconhecidos por suas intervenções de grafite com personagens amarelos.", "Os Gêmeos"],
+  ["Prática fotográfica que prioriza o registro estético de realidades sociais e conflitos humanos.", "Fotojornalismo"],
+  ["Fotógrafo brasileiro mundialmente consagrado por seus registros em preto e branco no livro Êxodos.", "Sebastião Salgado"],
+  ["Arte desenvolvida por meio de tecnologias digitais, suportes computacionais e mídias eletrônicas.", "Arte digital"],
+  ["Estilo teatral grego clássico focado no sofrimento humano, no destino implacável e na catarse.", "Tragédia"],
+  ["Forma teatral grega clássica voltada para a sátira política, os costumes e o riso coletivo.", "Comédia"],
+  ["Manifestação teatral medieval que encenava a vida dos santos e episódios das escrituras sagradas.", "Milagre"],
+  ["Dramaturgo inglês renascentista, autor de clássicos universais como Hamlet e Macbeth.", "William Shakespeare"],
+  ["Estilo teatral italiano renascentista baseado na improvisação, máscaras fixas e personagens caricatos.", "Commedia dell'arte"],
+  ["Dramaturgo moderno norueguês, pai do realismo teatral, autor de Casa de Bonecas.", "Henrik Ibsen"],
+  ["Encenador alemão criador do Teatro Épico, que buscava o distanciamento crítico do espectador.", "Bertolt Brecht"],
+  ["Dramaturgo brasileiro que revolucionou o teatro nacional com a peça Vestido de Noiva em 1943.", "Nelson Rodrigues"],
+  ["Dramaturgo paraibano autor de O Auto da Compadecida, peça que une o teatro à literatura de cordel.", "Ariano Suassuna"],
+  ["Método teatral criado por Augusto Boal que transforma o espectador em agente ativo da ação dramática.", "Teatro do Oprimido"],
+  ["Linguagem artística tridimensional baseada no desenho e na organização de volumes e espaços habitáveis.", "Arquitetura"],
+  ["Arquiteto modernista brasileiro responsável pelos principais palácios de Brasília e curvas em concreto.", "Oscar Niemeyer"],
+  ["Urbanista responsável pelo Plano Piloto que definiu o desenho em formato de avião de Brasília.", "Lúcio Costa"],
+  ["Arquiteta modernista de origem italiana que projetou o vão livre do MASP e o SESC Pompéia.", "Lina Bo Bardi"],
+  ["Paisagista e artista plástico brasileiro que revolucionou os jardins modernos integrando plantas nativas.", "Burle Marx"],
+  ["Linguagem artística baseada na captura de imagens em movimento por meio da luz em suporte físico ou digital.", "Cinema"],
+  ["Irmãos franceses inventores do cinematógrafo, considerados os pais do cinema em 1895.", "Irmãos Lumière"],
+  ["Cineasta e ilusionista francês diretor de Viagem à Lua de 1902, pioneiro dos efeitos especiais.", "Georges Méliès"],
+  ["Movimento cinematográfico brasileiro dos anos 1960 com a estética de 'uma câmera na mão e uma ideia na cabeça'.", "Cinema Novo"],
+  ["Cineasta expoente do Cinema Novo, diretor de Deus e o Diabo na Terra do Sol.", "Glauber Rocha"],
+  ["Estilo cinematográfico dos anos 1920 marcado por cenários distorcidos, sombras expressionistas e angústia.", "Expressionismo alemão"],
+  ["Filme expressionista alemão de 1920 dirigido por Robert Wiene, marco do terror psicológico.", "O Gabinete do Dr. Caligari"],
+  ["Elemento visual básico que define o contorno das formas e direciona o olhar do observador na bidimensionalidade.", "Linha"],
+  ["Estudo físico e psicológico da percepção visual das cores e suas misturas na pintura.", "Teoria das cores"],
+  ["Impressão visual produzida pela luz refletida nos objetos, classificada em primárias, secundárias e terciárias.", "Cor"]
+];
+
+function seededRandom(seed) {
+  let x = Math.sin(seed++) * 10000;
+  return x - Math.floor(x);
+}
+
+function genFixedCard(id) {
+  let indices = [...Array(CL.length).keys()];
+  let seed = id * 550;
+  for (let i = indices.length - 1; i > 0; i--) {
+    const r = seededRandom(seed);
+    const j = Math.floor(r * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+    seed += 1;
+  }
+  return { id, idx: indices.slice(0, 15).sort((a, b) => a - b) };
+}
+
+let cards = [], drawn = [], winners = new Set(), auto = null, filt = 'all', sel = null;
+
+// Sistema de Login Autenticado
+document.getElementById('btn-login').onclick = function() {
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value;
+  const errorElement = document.getElementById('login-error');
+
+  if (user === 'portal' && pass === 'resposta') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    init(); render();
+  } else {
+    errorElement.style.display = 'block';
+  }
+};
+
+document.getElementById('password').onkeydown = function(e) {
+  if (e.key === 'Enter') {
+    document.getElementById('btn-login').click();
+  }
+};
+
+function init() {
+  cards = [];
+  for (let i = 1; i <= 40; i++) { cards.push(genFixedCard(i)); }
+  drawn = []; winners = new Set(); sel = null;
+}
+
+function hits(c) { return c.idx.filter(i => drawn.includes(i)).length; }
+function won(c) { return hits(c) === 15; }
+
+function drawOne() {
+  const rem = [];
+  for (let i = 0; i < CL.length; i++) if (!drawn.includes(i)) rem.push(i);
+  if (!rem.length) return;
+  
+  const p = rem[Math.floor(Math.random() * rem.length)];
+  drawn.push(p);
+  
+  cards.forEach(c => {
+    if (!winners.has(c.id) && won(c)) {
+      winners.add(c.id);
+      addWin(c.id);
+    }
+  });
+  render();
+  if (rem.length === 1) stopAuto();
+}
+
+function addWin(id) {
+  const s = document.getElementById('win-section');
+  const d = document.createElement('div');
+  d.className = 'winner-row';
+  d.innerHTML = `<i class="ti ti-trophy"></i><span>Cartela <strong>#${id}</strong> completou o bingo com ${drawn.length} dicas!</span>`;
+  s.prepend(d);
+}
+
+function stopAuto() {
+  if (auto) { clearInterval(auto); auto = null; }
+  const b = document.getElementById('btn-auto');
+  b.innerHTML = '<i class="ti ti-clock"></i> Automático (8s)';
+  b.classList.remove('running');
+}
+
+function render() {
+  const last = drawn.length ? drawn[drawn.length - 1] : null;
+  if (last !== null) {
+    document.getElementById('clue-q').textContent = CL[last][0];
+    document.getElementById('ans-txt').textContent = CL[last][1];
+    document.getElementById('clue-ans').classList.remove('hidden');
+  }
+  document.getElementById('s-drawn').textContent = `${drawn.length}/${CL.length}`;
+  document.getElementById('s-left').textContent = CL.length - drawn.length;
+  document.getElementById('s-win').textContent = winners.size;
+  
+  let cl = 0; 
+  cards.forEach(c => { if (!winners.has(c.id) && hits(c) / 15 >= 0.8) cl++; });
+  document.getElementById('s-close').textContent = cl;
+  
+  const chips = document.getElementById('chips');
+  chips.innerHTML = '';
+  if (!drawn.length) {
+    chips.innerHTML = '<span style="font-size:12px;color:#94a3b8">nenhuma ainda</span>';
+  } else {
+    [...drawn].reverse().slice(0, 12).forEach((i, pos) => {
+      const d = document.createElement('span');
+      d.className = 'chip' + (pos === 0 ? ' latest' : '');
+      d.textContent = CL[i][1];
+      chips.appendChild(d);
+    });
+  }
+  renderCards(); renderModal(); renderAllWordsPanel();
+}
+
+function filtered() {
+  if (filt === 'winners') return cards.filter(c => winners.has(c.id));
+  if (filt === 'close') return cards.filter(c => !winners.has(c.id) && hits(c) / 15 >= 0.8);
+  return cards;
+}
+
+function renderCards() {
+  const g = document.getElementById('cards-grid'); g.innerHTML = '';
+  filtered().forEach(c => {
+    const h = hits(c), p = Math.round(h / 15 * 100), w = winners.has(c.id), hot = !w && p >= 80;
+    const div = document.createElement('div');
+    div.className = 'bcard' + (w ? ' won' : hot ? ' hot' : '');
+    const wds = c.idx.slice(0, 4).map(i => {
+      const mk = drawn.includes(i);
+      return `<span class="wd${mk ? ' hit' : ''}">${CL[i][1]}</span>`;
+    }).join('');
+    let pctCls = p >= 80 ? 'hi' : '';
+    let pctTxt = w ? '<i class="ti ti-trophy"></i> Bingo!' : p + '%';
+    div.innerHTML = `<div class="bc-top"><span class="bc-id">#${c.id}</span><span class="bc-pct ${pctCls}">${pctTxt}</span></div><div class="pbar"><div class="pfill ${w ? 'done' : hot ? 'hot' : ''}" style="width:${p}%"></div></div><div class="words">${wds}</div>`;
+    div.onclick = () => openM(c.id);
+    g.appendChild(div);
+  });
+}
+
+function openM(id) { sel = id; document.getElementById('modal-bg').classList.add('open'); renderModal(); }
+function renderModal() {
+  if (!sel) return;
+  const c = cards.find(x => x.id === sel); if (!c) return;
+  const h = hits(c), w = winners.has(c.id);
+  document.getElementById('m-title').textContent = `Cartela #${c.id}`;
+  document.getElementById('m-sub').textContent = w ? 'Bingo completo!' : `${h} de 15 marcadas (${Math.round(h / 15 * 100)}%)`;
+  const mg = document.getElementById('m-grid'); mg.innerHTML = '';
+  c.idx.forEach(i => {
+    const mk = drawn.includes(i);
+    const el = document.createElement('div');
+    el.className = 'mcell' + (mk ? ' hit' : '');
+    el.textContent = CL[i][1];
+    mg.appendChild(el);
+  });
+}
+
+function renderAllWordsPanel() {
+  const container = document.getElementById('words-list-container');
+  container.innerHTML = '';
+  const sortedWords = CL.map((item, originalIndex) => ({ text: item[1], index: originalIndex }))
+                        .sort((a, b) => a.text.localeCompare(b.text));
+
+  sortedWords.forEach(item => {
+    const isChecked = drawn.includes(item.index);
+    const div = document.createElement('div');
+    div.className = 'word-item' + (isChecked ? ' checked' : '');
+    div.innerHTML = `<span>${item.text}</span><i class="ti ti-circle-check-filled"></i>`;
+    container.appendChild(div);
+  });
+}
+
+function setupPrintLayout() {
+  const printArea = document.getElementById('print-area');
+  printArea.innerHTML = '';
+  
+  for (let i = 0; i < cards.length; i += 4) {
+    const page = document.createElement('div');
+    page.className = 'print-page';
+    
+    for (let j = 0; j < 4; j++) {
+      if (cards[i + j]) {
+        page.appendChild(createPrintableCardElement(cards[i + j]));
+      }
+    }
+    printArea.appendChild(page);
+  }
+}
+
+function createPrintableCardElement(cardData) {
+  const cardNode = document.createElement('div');
+  cardNode.className = 'printable-card';
+  const gridCells = cardData.idx.map(i => `<div class="p-card-cell">${CL[i][1]}</div>`).join('');
+  cardNode.innerHTML = `
+    <div class="p-card-header">
+      <div class="p-card-title">Bingo de Artes</div>
+      <div class="p-card-subtitle">Cartela #${cardData.id}</div>
+    </div>
+    <div class="p-card-grid">${gridCells}</div>
+  `;
+  return cardNode;
+}
+
+document.getElementById('btn-draw').onclick = () => { if (drawn.length < CL.length) drawOne(); };
+document.getElementById('btn-auto').onclick = function() {
+  if (auto) { stopAuto(); }
+  else {
+    this.innerHTML = '<i class="ti ti-player-pause"></i> Parar automático';
+    this.classList.add('running');
+    auto = setInterval(() => { if (drawn.length >= CL.length) { stopAuto(); return; } drawOne(); }, 8000);
+  }
+};
+
+document.getElementById('btn-reset').onclick = () => {
+  stopAuto(); sel = null;
+  document.getElementById('win-section').innerHTML = '';
+  document.getElementById('clue-q').textContent = 'Aguardando o primeiro sorteio...';
+  document.getElementById('clue-ans').classList.add('hidden');
+  init(); render();
+};
+
+// Função para baixar a lista de Dicas e Palavras Resposta de Artes em formato TXT
+document.getElementById('btn-download-list').onclick = () => {
+  let fileContent = "BINGO DE ARTES PARA O ENEM - LISTA DE DICAS E RESPOSTAS\n";
+  fileContent += "© Portal Resposta. Todos os direitos reservados.\n";
+  fileContent += "===================================================================\n\n";
+  
+  CL.forEach((item, index) => {
+    fileContent += `Termo N° ${String(index + 1).padStart(2, '0')}\n`;
+    fileContent += `DICA: ${item[0]}\n`;
+    fileContent += `RESPOSTA: ${item[1]}\n`;
+    fileContent += `-------------------------------------------------------------------\n`;
+  });
+
+  const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'Bingo_Artes_Lista_Dicas_Respostas.txt';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
+
+document.getElementById('btn-print-pdf').onclick = () => {
+  setupPrintLayout();
+  setTimeout(() => {
+    window.print();
+  }, 150);
+};
+
+document.querySelectorAll('.pill').forEach(b => {
+  b.onclick = () => { filt = b.dataset.f; document.querySelectorAll('.pill').forEach(x => x.classList.remove('on')); b.classList.add('on'); renderCards(); };
+});
+
+document.getElementById('m-close').onclick = () => { document.getElementById('modal-bg').classList.remove('open'); sel = null; };
+document.getElementById('modal-bg').onclick = function(e) { if (e.target === this) { this.classList.remove('open'); sel = null; } };
+
+document.getElementById('btn-all-words').onclick = () => { document.getElementById('modal-words-bg').classList.add('open'); };
+document.getElementById('m-words-close').onclick = () => { document.getElementById('modal-words-bg').classList.remove('open'); };
+document.getElementById('modal-words-bg').onclick = function(e) { if (e.target === this) { this.classList.remove('open'); } };
+</script>
+</body>
+</html>
